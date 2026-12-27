@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+    <title>Students DPS - সদস্য ভর্তি ফরম</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', sans-serif;
+        }
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            background-color: #e9ecef;
+            overflow-x: hidden;
+        }
+        body {
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .toolbar {
+            width: 100%;
+            max-width: 794px;
+            background: #06603b;
+            color: #fff;
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .toolbar span {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background-color: #ffffff;
+            color: #06603b;
+            border: none;
+            padding: 8px 13px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background-color: #e6f4ed;
+        }
+        .btn-photo {
+            background-color: #ffd54f;
+            color: #043923;
+        }
+        #scaleWrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .page {
+            width: 794px;
+            height: 1123px;
+            background: #ffffff;
+            padding: 26px;
+            box-shadow: 0 2px 14px rgba(0,0,0,0.18);
+            transform-origin: top center;
+            flex-shrink: 0;
+        }
+        .outer-border {
+            border: 3px solid #06603b;
+            padding: 2.5px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .inner-border {
+            border: 1.5px solid #2b8a5c;
+            padding: 10px 12px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .logo-box {
+            width: 82px;
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-box img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+        .title-box {
+            text-align: center;
+            flex: 1;
+            padding: 0 8px;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #e6f4ed;
+            color: #06603b;
+            border: 1px solid #8cc7aa;
+            padding: 1px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .main-title {
+            font-size: 30px;
+            font-weight: 800;
+            color: #06603b;
+            line-height: 1.08;
+        }
+        .subtitle {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1f7a52;
+            margin-top: 2px;
+        }
+        .photo-box {
+            width: 86px;
+            height: 98px;
+            border: 1.5px dashed #1f7a52;
+            background-color: #f4fbf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 11px;
+            color: #06603b;
+            font-weight: 700;
+            padding: 4px;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+        .photo-box input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 10;
+        }
+        /* Banner */
+        .banner {
+            background-color: #06603b;
+            color: #ffffff;
+            text-align: center;
+            font-size: 16.5px;
+            font-weight: 700;
+            padding: 4px;
+            border-radius: 3px;
+            margin-bottom: 6px;
+        }
+        /* Meta row */
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 6px;
+        }
+        /* Sections */
+        .section {
+            border: 1px solid #99c7b1;
+            border-radius: 4px;
+            margin-bottom: 6px;
+            overflow: hidden;
+        }
+        .section-header {
+            background-color: #e6f4ed;
+            color: #06603b;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-bottom: 1px solid #99c7b1;
+        }
+        .section-body {
+            padding: 6px 9px;
+            font-size: 12.5px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px 14px;
+        }
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        .field {
+            display: flex;
+            align-items: baseline;
+            gap: 0px;
+        }
+        .field label {
+            font-weight: 700;
+            white-space: nowrap;
+            color: #111;
+        }
+        input[type="text"] {
+            border: none;
+            border-bottom: 1px solid #444;
+            background: transparent;
+            font-size: 12.5px;
+            color: #000;
+            padding: 0 3px;
+            width: 100%;
+            min-width: 14px;
+            outline: none;
+            font-weight: 600;
+            height: 18px;
+        }
+        input[type="text"]:focus {
+            background-color: #eef9f3;
+            border-bottom: 1.5px solid #06603b;
+        }
+        .tight-input {
+            padding-left: 0px !important;
+        }
+        .w-short { width: 25px !important; text-align: center; flex-shrink: 0; padding: 0 1px !important; }
+        .w-year { width: 22px !important; text-align: left; flex-shrink: 0; padding: 0 !important; }
+        .w-year4 { width: 42px !important; text-align: center; flex-shrink: 0; padding: 0 1px !important; }
+        .w-med { width: 100px !important; flex-shrink: 0; padding-left: 0 !important; }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 2px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .checkbox-item input[type="checkbox"] {
+            width: 13px;
+            height: 13px;
+            accent-color: #06603b;
+            cursor: pointer;
+        }
+        .rules-list {
+            padding-left: 16px;
+            line-height: 1.38;
+            color: #111;
+            font-size: 11.8px;
+        }
+        .rules-list li {
+            margin-bottom: 2px;
+        }
+        .s5-heading {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #06603b;
+            margin-bottom: 4px;
+        }
+        .sig-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .sig-box {
+            border: 1px solid #99c7b1;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .sig-title {
+            background-color: #e6f4ed;
+            color: #06603b;
+            text-align: center;
+            font-weight: 700;
+            font-size: 12.5px;
+            padding: 3px;
+            border-bottom: 1px solid #99c7b1;
+        }
+        .sig-space {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            background: #fafdfb;
+            border-bottom: 1px dashed #cce5d8;
+        }
+        .sig-space:hover {
+            background: #eef9f3;
+        }
+        .sig-hint {
+            font-size: 10.5px;
+            color: #6b9e84;
+            font-weight: 600;
+            user-select: none;
+        }
+        .sig-img {
+            max-height: 36px;
+            max-width: 92%;
+            object-fit: contain;
+            display: none;
+        }
+        .sig-details {
+            padding: 4px 7px;
+            font-size: 11.8px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .footer-note {
+            background-color: #e6f4ed;
+            color: #06603b;
+            border: 1px solid #99c7b1;
+            border-radius: 3px;
+            text-align: center;
+            font-size: 11.2px;
+            font-weight: 700;
+            padding: 4px;
+        }
+
+        /* Signature Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        .modal-card {
+            background: #fff;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .modal-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #06603b;
+            margin-bottom: 6px;
+        }
+        .modal-sub {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        #sigCanvas {
+            border: 2px dashed #06603b;
+            border-radius: 6px;
+            background: #ffffff;
+            touch-action: none;
+            width: 100%;
+            height: 150px;
+            cursor: crosshair;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .m-btn {
+            padding: 8px 14px;
+            border-radius: 5px;
+            border: none;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .m-btn-save { background: #06603b; color: #fff; }
+        .m-btn-clear { background: #e0e0e0; color: #222; }
+        .m-btn-upload { background: #ffd54f; color: #043923; }
+        .m-btn-close { background: #f8d7da; color: #842029; }
+
+        /* Print / Save PDF Settings */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 0;
+            }
+            html, body {
+                background: none !important;
+                padding: 0 !important;
+                width: 210mm !important;
+                height: 297mm !important;
+            }
+            .toolbar, .modal-overlay, .sig-hint {
+                display: none !important;
+            }
+            .sig-space {
+                background: transparent !important;
+                border-bottom: none !important;
+            }
+            #scaleWrapper {
+                height: auto !important;
+                overflow: visible !important;
+                display: block !important;
+            }
+            .page {
+                transform: none !important;
+                box-shadow: none !important;
+                width: 210mm !important;
+                height: 297mm !important;
+                padding: 7mm !important;
+                margin: 0 !important;
+            }
+            input[type="text"]:focus {
+                background: transparent;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toolbar">
+        <span>ছবি দিতে হলুদ বাটনে ও স্বাক্ষর দিতে নিচের স্বাক্ষর বক্সে চাপুন:</span>
+        <div class="btn-group">
+            <label for="photoInput" class="btn btn-photo">📷 ছবি যুক্ত করুন</label>
+            <button class="btn" onclick="window.print()">📄 PDF সেভ / প্রিন্ট করুন</button>
+        </div>
+    </div>
+
+    <div id="scaleWrapper">
+        <div class="page" id="a4Page">
+            <div class="outer-border">
+                <div class="inner-border">
+                    <div>
+                        <!-- Header -->
+                        <div class="header">
+                            <div class="logo-box">
+                                <img src="data:image/png;base64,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" alt="Students DPS Logo">
+                            </div>
+                            <div class="title-box">
+                                <div class="badge">সমিতি ব্যবস্থাপনা পোর্টাল</div>
+                                <div class="main-title">Students DPS</div>
+                                <div class="subtitle">সঞ্চয় • আস্থা • সম্মিলিত অগ্রযাত্রা</div>
+                            </div>
+                            <label for="photoInput" class="photo-box">
+                                <span id="photoText">সদ্য তোলা<br>পাসপোর্ট ছবি<br>(১ কপি)<br><small style="font-weight:500; font-size:9px;">(ছবি দিতে চাপুন)</small></span>
+                                <img id="previewImg" src="" alt="Photo">
+                                <input type="file" id="photoInput" accept="image/*" onchange="loadPhoto(event)">
+                            </label>
+                        </div>
+
+                        <div class="banner">সদস্য ভর্তি ফরম ও অঙ্গীকারনামা</div>
+
+                        <div class="meta-row">
+                            <div class="field">
+                                <label>ফরম নং: SDPS-FRM-</label>
+                                <input type="text" class="w-med">
+                            </div>
+                            <div class="field">
+                                <label>আবেদনের তারিখ:&nbsp;</label>
+                                <input type="text" class="w-short" maxlength="2"><label>/</label>
+                                <input type="text" class="w-short" maxlength="2"><label>/ ২০২</label><input type="text" class="w-year" maxlength="2"><label>&nbsp;ইং</label>
+                            </div>
+                        </div>
+
+                        <!-- Section 1 -->
+                        <div class="section">
+                            <div class="section-header">১. সদস্যের ব্যক্তিগত তথ্য</div>
+                            <div class="section-body grid-2">
+                                <div class="field">
+                                    <label>সদস্যের পূর্ণ নাম:&nbsp;</label>
+                                    <input type="text">
+                                </div>
+                                <div class="field">
+                                    <label>পিতা / স্বামীর নাম:&nbsp;</label>
+                                    <input type="text">
+                                </div>
+                                <div class="field">
+                                    <label>মাতার নাম:&nbsp;</label>
+                                    <input type="text">
+                                </div>
+                                <div class="field">
+                                    <label>মোবাইল নম্বর:&nbsp;01</label>
+                                    <input type="text" class="tight-input" maxlength="9">
+                                </div>
+                                <div class="field">
+                                    <label>জাতীয় পরিচয়পত্র (NID) / জন্ম নিবন্ধন:&nbsp;</label>
+                                    <input type="text">
+                                </div>
+                                <div class="field">
+                                    <label>ই-মেইল (যদি থাকে):&nbsp;</label>
+                                    <input type="text">
+                                </div>
+                                <div class="field">
+                                    <label>জন্মতারিখ:&nbsp;</label>
+                                    <input type="text" class="w-short" maxlength="2"><label>/</label>
+                                    <input type="text" class="w-short" maxlength="2"><label>/</label>
+                                    <input type="text" class="w-year4" maxlength="4">
+                                    <label>&nbsp;| রক্তের গ্রুপ:&nbsp;</label>
+                                    <input type="text" class="w-short">
+                                </div>
+                                <div class="field">
+                                    <label>পেশা / শিক্ষাপ্রতিষ্ঠান:&nbsp;</label>
+                                    <input type="text">
+                                </div>
+                                <div class="field">
+                                    <label>জরুরি যোগাযোগ (নাম ও সম্পর্ক):&nbsp;</label>
+                                    <input type="text">
+                                </div>
+                                <div class="field">
+                                    <label>জরুরি মোবাইল নম্বর:&nbsp;01</label>
+                                    <input type="text" class="tight-input" maxlength="9">
+                                </div>
+                                <div class="field full-width">
+                                    <label>বর্তমান ঠিকানা:&nbsp;</label>
+                                    <input type="text">
+                                </div>
+                                <div class="field full-width">
+                                    <label>স্থায়ী ঠিকানা:&nbsp;</label>
+                                    <input type="text">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 2 -->
+                        <div class="section">
+                            <div class="section-header">২. নমিনি সংক্রান্ত তথ্য (সদস্যের অবর্তমানে সঞ্চয়ের উত্তরাধিকারী)</div>
+                            <div class="section-body grid-2">
+                                <div class="field">
+                                    <label>নমিনির পূর্ণ নাম:&nbsp;</label>
+                                    <input type="text">
+                                </div>
+                                <div class="field">
+                                    <label>সদস্যের সাথে সম্পর্ক:&nbsp;</label>
+                                    <input type="text">
+                                </div>
+                                <div class="field">
+                                    <label>নমিনির NID / জন্ম নিবন্ধন নং:&nbsp;</label>
+                                    <input type="text">
+                                </div>
+                                <div class="field">
+                                    <label>নমিনির মোবাইল নম্বর:&nbsp;01</label>
+                                    <input type="text" class="tight-input" maxlength="9">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 3 -->
+                        <div class="section">
+                            <div class="section-header">৩. সদস্যপদ ও সঞ্চয় সংক্রান্ত তথ্য (অফিস / পোর্টাল কর্তৃক পূরণীয়)</div>
+                            <div class="section-body grid-2">
+                                <div class="field">
+                                    <label>সদস্য আইডি: SDPS-</label>
+                                    <input type="text" class="w-med">
+                                </div>
+                                <div class="field">
+                                    <label>সদস্যপদ কার্যকরের তারিখ:&nbsp;</label>
+                                    <input type="text" class="w-short" maxlength="2"><label>/</label>
+                                    <input type="text" class="w-short" maxlength="2"><label>/ ২০২</label><input type="text" class="w-year" maxlength="2"><label>&nbsp;ইং</label>
+                                </div>
+                                <div class="field">
+                                    <label>মাসিক নির্ধারিত জমা:&nbsp;</label>
+                                    <input type="text">
+                                    <label>&nbsp;টাকা</label>
+                                </div>
+                                <div class="field">
+                                    <label>প্রকল্পের মেয়াদ:&nbsp;</label>
+                                    <input type="text" class="w-short">
+                                    <label>&nbsp;মাস (</label>
+                                    <input type="text" class="w-short">
+                                    <label>বছর)</label>
+                                </div>
+                                <div class="field full-width checkbox-group">
+                                    <label style="font-weight:700;">জমা প্রদানের মাধ্যম:</label>
+                                    <label class="checkbox-item"><input type="checkbox"> বিকাশ (bKash)</label>
+                                    <label class="checkbox-item"><input type="checkbox"> নগদ (Nagad)</label>
+                                    <label class="checkbox-item"><input type="checkbox"> ব্যাংক অ্যাকাউন্ট</label>
+                                    <label class="checkbox-item"><input type="checkbox"> সরাসরি নগদ (Cash)</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 4 -->
+                        <div class="section">
+                            <div class="section-header">৪. সদস্যের অঙ্গীকার ও সম্মতি</div>
+                            <div class="section-body">
+                                <ol class="rules-list">
+                                    <li>আমি সজ্ঞানে ঘোষণা করছি যে, উপরে প্রদত্ত সকল ব্যক্তিগত ও নমিনি সংক্রান্ত তথ্য সম্পূর্ণ সত্য। কোনো তথ্য ভুল প্রমাণিত হলে সমিতি কর্তৃপক্ষ সদস্যপদ বাতিল করার অধিকার রাখবে।</li>
+                                    <li>আমি Students DPS সমিতির গঠনতন্ত্র, সদস্য নীতিমালা, প্রতি মাসের নির্ধারিত তারিখের মধ্যে নিয়মিত মাসিক সঞ্চয় জমা ও লেনদেনের নিয়ম এবং পরিচালনা পর্ষদের অনুমোদিত সিদ্ধান্ত মেনে চলতে সম্মত আছি।</li>
+                                    <li>সমিতির হিসাব, সদস্য ব্যবস্থাপনা ও যোগাযোগের প্রয়োজনে আমার দেওয়া তথ্য কেবল অনুমোদিত দায়িত্বপ্রাপ্ত ব্যক্তিরা ব্যবহার করতে পারবেন। আমার তথ্য অপ্রয়োজনে প্রকাশ করা যাবে না।</li>
+                                    <li>আমি অবগত আছি যে, সদস্যপদ কার্যকর হবে সমিতির নির্ধারিত যাচাই ও অনুমোদন সম্পন্ন হওয়ার পর। কোনো শর্ত অস্পষ্ট থাকলে স্বাক্ষরের আগে লিখিত ব্যাখ্যা চাইতে পারব।</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <!-- Section 5 -->
+                        <div class="s5-heading">৫. সম্মতি ও স্বাক্ষর</div>
+                        <div class="sig-grid">
+                            <div class="sig-box">
+                                <div class="sig-title">সদস্যের স্বাক্ষর</div>
+                                <div class="sig-space" onclick="openSigModal('sig1', 'সদস্যের স্বাক্ষর')">
+                                    <span class="sig-hint" id="hint-sig1">✍️ স্বাক্ষর দিতে চাপুন</span>
+                                    <img class="sig-img" id="img-sig1" alt="Signature 1">
+                                </div>
+                                <div class="sig-details">
+                                    <div class="field"><label>নাম:&nbsp;</label><input type="text"></div>
+                                    <div class="field"><label>তারিখ:&nbsp;</label><input type="text" class="w-short"><label>/</label><input type="text" class="w-short"><label>/ ২০২</label><input type="text" class="w-year"></div>
+                                </div>
+                            </div>
+                            <div class="sig-box">
+                                <div class="sig-title">যাচাইকারী অ্যাডমিনের স্বাক্ষর</div>
+                                <div class="sig-space" onclick="openSigModal('sig2', 'যাচাইকারী অ্যাডমিনের স্বাক্ষর')">
+                                    <span class="sig-hint" id="hint-sig2">✍️ স্বাক্ষর দিতে চাপুন</span>
+                                    <img class="sig-img" id="img-sig2" alt="Signature 2">
+                                </div>
+                                <div class="sig-details">
+                                    <div class="field"><label>নাম:&nbsp;</label><input type="text"></div>
+                                    <div class="field"><label>তারিখ:&nbsp;</label><input type="text" class="w-short"><label>/</label><input type="text" class="w-short"><label>/ ২০২</label><input type="text" class="w-year"></div>
+                                </div>
+                            </div>
+                            <div class="sig-box">
+                                <div class="sig-title">প্রধান অ্যাডমিনের স্বাক্ষর</div>
+                                <div class="sig-space" onclick="openSigModal('sig3', 'প্রধান অ্যাডমিনের স্বাক্ষর')">
+                                    <span class="sig-hint" id="hint-sig3">✍️ স্বাক্ষর দিতে চাপুন</span>
+                                    <img class="sig-img" id="img-sig3" alt="Signature 3">
+                                </div>
+                                <div class="sig-details">
+                                    <div class="field"><label>নাম:&nbsp;</label><input type="text"></div>
+                                    <div class="field"><label>তারিখ:&nbsp;</label><input type="text" class="w-short"><label>/</label><input type="text" class="w-short"><label>/ ২০২</label><input type="text" class="w-year"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="footer-note">
+                            সংযুক্তি: আবেদনকারীর NID/জন্ম নিবন্ধন ফটোকপি, নমিনির NID ফটোকপি ও ১ কপি ছবি | Students DPS • সদস্য ভর্তি ও তথ্য সংরক্ষণ নথি
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signature Drawing & Upload Modal -->
+    <div class="modal-overlay" id="sigModal">
+        <div class="modal-card">
+            <div class="modal-title" id="modalTitle">স্বাক্ষর দিন</div>
+            <div class="modal-sub">নিচের সাদা বক্সে আঙুল দিয়ে স্বাক্ষর আঁকুন অথবা গ্যালারি থেকে স্বাক্ষরের ছবি দিন</div>
+            <canvas id="sigCanvas" width="380" height="140"></canvas>
+            <input type="file" id="sigFileInput" accept="image/*" style="display:none" onchange="uploadSigImage(event)">
+            <div class="modal-actions">
+                <button class="m-btn m-btn-save" onclick="saveDrawnSig()">✅ স্বাক্ষর বসান</button>
+                <button class="m-btn m-btn-clear" onclick="clearCanvas()">🔄 মুছুন</button>
+                <button class="m-btn m-btn-upload" onclick="document.getElementById('sigFileInput').click()">🖼️ ছবি আপলোড</button>
+                <button class="m-btn m-btn-close" onclick="closeSigModal()">❌ বন্ধ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function fitPageToScreen() {
+            const wrapper = document.getElementById('scaleWrapper');
+            const page = document.getElementById('a4Page');
+            const availableWidth = document.body.clientWidth - 16;
+            const pageWidth = 794;
+            const pageHeight = 1123;
+            
+            if (availableWidth < pageWidth) {
+                const scale = availableWidth / pageWidth;
+                page.style.transform = `scale(${scale})`;
+                wrapper.style.height = `${pageHeight * scale + 10}px`;
+            } else {
+                page.style.transform = 'none';
+                wrapper.style.height = `${pageHeight + 10}px`;
+            }
+        }
+
+        window.addEventListener('load', fitPageToScreen);
+        window.addEventListener('resize', fitPageToScreen);
+
+        function loadPhoto(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const img = document.getElementById('previewImg');
+            const text = document.getElementById('photoText');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                img.src = e.target.result;
+                img.style.display = 'block';
+                text.style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Signature Pad Logic
+        let currentSigTarget = '';
+        const modal = document.getElementById('sigModal');
+        const canvas = document.getElementById('sigCanvas');
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+
+        ctx.strokeStyle = '#0a2540';
+        ctx.lineWidth = 2.8;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        function openSigModal(targetId, titleText) {
+            currentSigTarget = targetId;
+            document.getElementById('modalTitle').innerText = titleText;
+            clearCanvas();
+            modal.style.display = 'flex';
+        }
+
+        function closeSigModal() {
+            modal.style.display = 'none';
+        }
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: (clientX - rect.left) * scaleX,
+                y: (clientY - rect.top) * scaleY
+            };
+        }
+
+        canvas.addEventListener('mousedown', (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+        canvas.addEventListener('mousemove', (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+        window.addEventListener('mouseup', () => { drawing = false; });
+
+        canvas.addEventListener('touchstart', (e) => { e.preventDefault(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, {passive: false});
+        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, {passive: false});
+        window.addEventListener('touchend', () => { drawing = false; });
+
+        function applySignatureData(dataUrl) {
+            const imgEl = document.getElementById('img-' + currentSigTarget);
+            const hintEl = document.getElementById('hint-' + currentSigTarget);
+            imgEl.src = dataUrl;
+            imgEl.style.display = 'block';
+            hintEl.style.display = 'none';
+            closeSigModal();
+        }
+
+        function saveDrawnSig() {
+            const dataUrl = canvas.toDataURL('image/png');
+            applySignatureData(dataUrl);
+        }
+
+        function uploadSigImage(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                applySignatureData(e.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+</body>
+</html>
